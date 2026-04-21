@@ -1,0 +1,45 @@
+{% extends "_base.html" %}
+{% set pagina = "carregar" %}
+{% block titulo %}Videre — A processar vídeo{% endblock %}
+
+{% block conteudo %}
+<div class="container" style="padding-top: 2%;">
+    <p id="estado">A processar…</p>
+    <div class="progress" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100">
+        <div id="barra" class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%"></div>
+    </div>
+    <br>
+    <video id="videoresultado" class="video w-100" src="#"></video>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const feed = '{{ feed }}';
+const interval = setInterval(atualizar, 1000);
+
+async function atualizar() {
+    try {
+        const resp = await fetch('/pg' + feed, {
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
+        });
+        const dados = await resp.json();
+        const barra = document.getElementById('barra');
+        barra.style.width = dados.progresso + '%';
+        barra.setAttribute('aria-valuenow', dados.progresso);
+
+        if (dados.progresso === 100 || dados.progresso === -1 || dados.progresso > 100) {
+            barra.style.width = '100%';
+            barra.classList.remove('progress-bar-animated');
+            document.getElementById('estado').textContent = 'Completo';
+            const vid = document.getElementById('videoresultado');
+            vid.src = '/vdc' + feed;
+            vid.setAttribute('controls', true);
+            clearInterval(interval);
+        }
+    } catch (err) {
+        clearInterval(interval);
+    }
+}
+</script>
+{% endblock %}

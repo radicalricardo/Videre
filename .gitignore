@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+VidereApp/frames/
+VidereApp/videos/
+VidereApp/uploads/
+VidereApp/videre.db
+VidereApp/videre.db-*
+
+# Pesos YOLO descarregados pelo Ultralytics
+*.pt
+*.onnx
+*.engine
+
+.idea/
+.vscode/
+.DS_Store

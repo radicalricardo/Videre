@@ -1,0 +1,34 @@
+{% extends "_base.html" %}
+{% set pagina = "galeria" %}
+{% block titulo %}Videre — Imagem{% endblock %}
+
+{% block conteudo %}
+<div class="container" style="padding-top: 2%;">
+    {% if dono %}
+        <h3 id="data">Capturada em:</h3>
+    {% else %}
+        <br>
+    {% endif %}
+
+    <img class="rounded mx-auto d-block verfoto" src="/foto/{{ img }}" alt="">
+
+    {% if dono %}
+        <form method="post" action="/verimagem/{{ img }}">
+            <button id="bntapagar" class="btn btn-danger mt-3" type="submit" name="apagaimg" value="1">Apagar</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if dono %}
+<script>
+const utcDate = '{{ data }}';
+if (utcDate) {
+    const localDate = new Date(utcDate);
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('data').textContent = 'Capturada em: ' + localDate.toLocaleTimeString('pt-PT', options);
+}
+</script>
+{% endif %}
+{% endblock %}

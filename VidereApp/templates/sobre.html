@@ -1,0 +1,30 @@
+{% extends "_base.html" %}
+{% set pagina = "sobre" %}
+{% block titulo %}Videre — Sobre{% endblock %}
+
+{% block conteudo %}
+<div class="container">
+    <div id="sobre">
+        <h1>Sobre o Videre</h1>
+        <p>
+            Servidor web para deteção de objetos em streams, imagens e vídeos,
+            usando <a href="https://docs.ultralytics.com" target="_blank" rel="noopener">Ultralytics YOLO</a>
+            sobre PyTorch — com aceleração automática em
+            <b>CUDA</b> (NVIDIA), <b>ROCm</b> (AMD), <b>MPS</b> (Apple Silicon),
+            <b>XPU</b> (Intel) ou CPU.
+        </p>
+        <p>Dispositivo atualmente ativo: <span class="badge text-bg-primary">{{ dispositivo_ativo }}</span></p>
+
+        <hr>
+        <h2>Desenvolvido por</h2>
+        <ul>
+            <li>Bruno Silva</li>
+            <li>Diogo Mendes</li>
+            <li>Reinaldo Coelho</li>
+            <li>Ricardo Cardoso</li>
+        </ul>
+        <p>Projeto de fim de curso — UAL — 2021<br>Modernização 2026.</p>
+        <img class="ual-logo" src="/static/img/ual.png" alt="UAL">
+    </div>
+</div>
+{% endblock %}

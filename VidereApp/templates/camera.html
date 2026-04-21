@@ -1,0 +1,86 @@
+{% extends "_base.html" %}
+{% set pagina = "painel" %}
+{% block titulo %}Videre — {{ camara_nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="container-fluid" style="padding-top: 2%;">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <h3>{{ camara_nome }}</h3>
+            <div class="image-background">
+                <div class="image-container">
+                    <img class="video" src="/vd{{ vd_id }}" alt="stream" />
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="mb-3">
+                <label class="form-label">Brilho: <b id="valorB">{{ brilho }}</b></label>
+                <input type="range" min="-100" max="100" value="{{ brilho }}" class="form-range" id="s1">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Contraste: <b id="valorC">{{ contraste }}</b></label>
+                <input type="range" min="-100" max="100" value="{{ contraste }}" class="form-range" id="s2">
+            </div>
+
+            <h5>Filtros</h5>
+            <div class="border border-primary rounded divFiltros p-2">
+                {% for chave, valor in classes.items() %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="f{{ chave }}" data-id="{{ chave }}">
+                        <label class="form-check-label" for="f{{ chave }}">{{ valor }}</label>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <form method="post" action="/cm{{ vd_id }}" class="mt-3">
+                <button name="apagarCmr" type="submit" class="btn btn-danger" value="1">Apagar câmara</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function(){
+    const url = window.location.pathname;
+
+    function enviar(tipo, valor) {
+        fetch(url, {
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            method: 'POST',
+            body: JSON.stringify({ valor: valor, tipo: tipo })
+        });
+    }
+
+    const s1 = document.getElementById('s1');
+    s1.addEventListener('input', () => {
+        document.getElementById('valorB').textContent = s1.value;
+        enviar('b', s1.value);
+    });
+
+    const s2 = document.getElementById('s2');
+    s2.addEventListener('input', () => {
+        document.getElementById('valorC').textContent = s2.value;
+        enviar('c', s2.value);
+    });
+
+    const checkboxes = document.querySelectorAll('.form-check-input[data-id]');
+    function enviarFiltros() {
+        const lista = [];
+        checkboxes.forEach(cb => { if (cb.checked) lista.push(cb.dataset.id); });
+        enviar('f', lista);
+    }
+    checkboxes.forEach(cb => cb.addEventListener('change', enviarFiltros));
+
+    const selecionados = {{ selecionados|safe }};
+    selecionados.forEach(id => {
+        const cb = document.getElementById('f' + id);
+        if (cb) cb.checked = true;
+    });
+})();
+</script>
+{% endblock %}

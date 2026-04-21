@@ -1,0 +1,84 @@
+{% extends "_base.html" %}
+{% set pagina = "galeria" %}
+{% block titulo %}Videre — Galeria{% endblock %}
+
+{% block conteudo %}
+<div class="container-fluid">
+    <div class="row">
+        <aside id="sidebar-wrapper" class="col-md-3 bg-primary text-white p-3">
+            <h3>Filtros</h3>
+            <div class="divFiltros">
+                {% for i in classes %}
+                    <div class="form-check">
+                        <input class="form-check-input filtro" type="checkbox" id="{{ i }}" value="{{ i }}" checked>
+                        <label class="form-check-label" for="{{ i }}">{{ i }}</label>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <hr style="border: 1px solid white;">
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="verFotos" checked>
+                <label class="form-check-label" for="verFotos">Ver fotos</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="verVideos" checked>
+                <label class="form-check-label" for="verVideos">Ver videos</label>
+            </div>
+        </aside>
+
+        <div class="col-md-9">
+            <div id="videosTabela">
+                <h3 class="p-2">Videos</h3>
+                <div class="row g-2">
+                    {% for i in videos %}
+                        <div class="col-6 col-md-4 col-lg-3 imagem_galeria {{ videos[i] }}">
+                            <a href="/vervideo/{{ i }}">
+                                <video class="cartaFoto w-100" preload="metadata">
+                                    <source src="/vdc{{ i }}" type="video/mp4">
+                                </video>
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <hr>
+
+            <div id="imagemTabela">
+                <h3 class="p-2">Imagens</h3>
+                <div class="row g-2">
+                    {% for i in fotos %}
+                        <div class="col-6 col-md-4 col-lg-3 imagem_galeria {{ fotos[i] }}">
+                            <a href="/verimagem/{{ i }}">
+                                <img class="cartaFoto w-100" src="/foto/{{ i }}" alt="">
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.querySelectorAll('.filtro').forEach(cb => {
+    cb.addEventListener('change', (ev) => {
+        const elems = document.getElementsByClassName(ev.target.value);
+        for (const el of elems) {
+            el.style.display = ev.target.checked ? 'block' : 'none';
+        }
+    });
+});
+
+document.getElementById('verFotos').addEventListener('change', (ev) => {
+    document.getElementById('imagemTabela').style.display = ev.target.checked ? 'block' : 'none';
+});
+document.getElementById('verVideos').addEventListener('change', (ev) => {
+    document.getElementById('videosTabela').style.display = ev.target.checked ? 'block' : 'none';
+});
+</script>
+{% endblock %}

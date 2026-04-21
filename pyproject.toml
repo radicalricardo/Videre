@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "videre"
+version = "2.0.0"
+description = "Servidor web para deteção de objetos em video/imagem com YOLO (Ultralytics) sobre CUDA, ROCm, MPS, XPU ou CPU"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Bruno Silva" },
+    { name = "Diogo Mendes" },
+    { name = "Reinaldo Coelho" },
+    { name = "Ricardo Cardoso" },
+]
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.12",
+    "itsdangerous>=2.2",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "sqlalchemy[asyncio]>=2.0",
+    "aiosqlite>=0.20",
+    "bcrypt>=4.2",
+    "numpy>=1.26",
+    "opencv-python>=4.10",
+    "ultralytics>=8.3",
+    "torch>=2.3",
+    "torchvision>=0.18",
+    "pillow>=10.4",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.7", "pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+videre = "videre_app.run:main"
+
+[tool.setuptools]
+packages = ["videre_app"]
+package-dir = { "videre_app" = "VidereApp" }
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

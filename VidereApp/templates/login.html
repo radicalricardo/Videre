@@ -1,0 +1,27 @@
+{% extends "_base.html" %}
+{% set pagina = "login" %}
+{% block titulo %}Videre — Login{% endblock %}
+
+{% block conteudo %}
+<div class="container" style="padding-top: 2%;">
+    <form id="caixaDeLogin" method="post" action="/">
+        <img src="/static/img/eye.png" id="logo" alt="Videre">
+        <h2 class="text-center">Entrar</h2>
+
+        <div class="mb-3">
+            <label class="form-label">Utilizador</label>
+            <input name="userNome" type="text" class="form-control" autocomplete="username" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Senha</label>
+            <input name="userSenha" type="password" class="form-control" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="btn btn-light w-100">Entrar</button>
+        <p class="text-center mt-3 mb-0">
+            <a class="text-white" href="/registo">Criar conta</a>
+        </p>
+    </form>
+</div>
+{% endblock %}
